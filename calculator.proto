@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+// Definimos el paquete para evitar colisiones de nombres
+package calculator;
+
+// Servicio "Calculator" que expondrá los métodos remotos (PRCs)
+service Calculator {
+    
+    rpc Evaluate(ExpressionRequest) returns (ExpressionResponse){}
+
+}
+
+// Mensaje para la solicitud. Contiene los números y operaciones
+message ExpressionRequest {
+    repeated double numbers = 1;
+    repeated string operators = 2;
+}
+
+// Mensaje para la respuesta. Contiene el resultado del calculo
+message ExpressionResponse {
+    double result = 1;
+}
